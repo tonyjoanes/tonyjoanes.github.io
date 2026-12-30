@@ -114,14 +114,9 @@
     .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
     .problem { border-top: 3px solid #f97316; }
 
-    .steps { display: grid; gap: 1rem; margin: 0 0 3rem; padding: 0; list-style: none; counter-reset: step; }
-    .steps li { counter-increment: step; position: relative; padding-left: 3.25rem; color: var(--muted); }
-    .steps li::before {
-      content: counter(step); position: absolute; left: 0; top: 0;
-      display: grid; place-items: center; width: 2.25rem; height: 2.25rem;
-      border: 1px solid var(--accent); border-radius: 50%; color: var(--accent); font-weight: 700;
-    }
-    .steps strong { display: block; color: var(--text); }
+    .flow { margin: 1.5rem 0 2.5rem; }
+    .flow img { display: block; width: 100%; max-width: 75rem; height: auto; margin-inline: auto; }
+    @media (max-width: 44rem) { .flow img { max-width: 22rem; } }
 
     .featured { border-color: rgba(94, 234, 212, 0.55); }
     .featured .pill { margin-bottom: 0.75rem; }
@@ -148,8 +143,6 @@
 
     @media (min-width: 50rem) {
       .hero .wrap { grid-template-columns: 1.25fr 1fr; }
-      .steps { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
-      .steps li { padding: 3.25rem 0 0; }
       .about .wrap { grid-template-columns: auto 1fr; gap: 3.5rem; }
     }
 
@@ -230,18 +223,17 @@
     <section id="services" aria-labelledby="services-title">
       <div class="wrap">
         <h2 id="services-title">How I can help</h2>
-        <p class="intro">Four steps between you and a test that starts on time.</p>
-        <ol class="steps">
-          <li><strong>Scoping call</strong> 30 guided minutes on what is being tested and why.</li>
-          <li><strong>Rules of Engagement</strong> Written in plain English.</li>
-          <li><strong>Checklists</strong> Split by role, for DevOps and App Owners.</li>
-          <li><strong>Day -5 check</strong> Verified, so testers start productive on Day 1.</li>
-        </ol>
+        <figure class="flow">
+          <picture>
+            <source media="(max-width: 44rem)" srcset="assets/readiness-flow-mobile.svg" width="394" height="752">
+            <img src="assets/readiness-flow.svg" width="1222" height="334" alt="Hand-drawn flow: a scoping call leads to Rules of Engagement, then separate DevOps and App Owner checklists, then a Day -5 check. When ready, testing starts on Day 1. If not ready, problems are fixed before test day.">
+          </picture>
+        </figure>
         <div class="grid">
           <article class="card featured">
             <span class="pill pill-ready">Fixed fee</span>
             <h3>Pre-Test Readiness Sprint</h3>
-            <p>All four steps above, so the groundwork is done before the clock starts on your test.</p>
+            <p>A 30-minute guided scoping call, plain-English Rules of Engagement, role-split checklists and the Day -5 check.</p>
           </article>
           <article class="card">
             <h3>Managed Pen Test Concierge</h3>
